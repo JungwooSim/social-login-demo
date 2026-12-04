@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: social-login-test
+  datasource:
+    url: jdbc:postgresql://localhost:5432/social_login_test
+  data:
+    redis:
+      database: 1
+
+app:
+  security:
+    withdrawal-hmac-key: IP8mhR3qoQbAlAIKJlJdl5xlr4CMwjDeuhgodxixKEY=
+    apple-token-enc-key: a3k0LjbqHCKItEUJs1Dmx7MW5UBO5dbNRjbg66w8MX8=
+  dev-login:
+    enabled: true
+  rate-limit:
+    auth-per-minute: 100000
+  kafka:
+    login-history-topic: test.auth.login-history
+    apple-revoke-topic: test.auth.apple-revoke
+  batch:
+    enabled: false

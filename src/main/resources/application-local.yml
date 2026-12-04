@@ -1,0 +1,7 @@
+# 로컬 개발 전용 설정. 아래 키들은 로컬에서만 쓰는 값이다. 운영에서는 환경 변수로 바꿔 넣는다.
+app:
+  security:
+    withdrawal-hmac-key: ${WITHDRAWAL_HMAC_KEY:rpUJhQR/O1QjTcIA4TBOnLGa0NXMaMK49z5RYR85ACI=}
+    apple-token-enc-key: ${APPLE_TOKEN_ENC_KEY:uF4sqKBzr43cVHCZPuUc0pXbLTBWv9VWgdb62ZwVZ8k=}
+  dev-login:
+    enabled: true

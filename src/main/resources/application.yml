@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: social-login
+  profiles:
+    default: local
+  # 프로젝트 폴더의 .env 파일(있으면)을 설정 값으로 읽는다. .env는 저장소에 올리지 않는다.
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/social_login}
+    username: ${DB_USER:big}
+    password: ${DB_PASSWORD:big}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      properties:
+        max.block.ms: 5000
+    consumer:
+      auto-offset-reset: earliest
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: always
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  pattern:
+    level: "%5p [%X{request_id:-}]"
+
+app:
+  jwt:
+    issuer: social-login
+    # ES256 개인 키(JWK JSON). 비워 두면 서버가 켜질 때마다 새로 만든다 (재시작하면 기존 액세스 토큰이 무효).
+    signing-key: ${JWT_SIGNING_KEY:}
+    access-token-ttl: 1h
+    refresh-token-ttl: 30d
+  google:
+    client-ids: ${GOOGLE_CLIENT_IDS:}
+  apple:
+    team-id: ${APPLE_TEAM_ID:}
+    key-id: ${APPLE_KEY_ID:}
+    bundle-id: ${APPLE_BUNDLE_ID:}
+    service-id: ${APPLE_SERVICE_ID:}
+    private-key: ${APPLE_PRIVATE_KEY:}
+    redirect-uri: ${APPLE_REDIRECT_URI:}
+  line:
+    channel-id: ${LINE_CHANNEL_ID:}
+  security:
+    withdrawal-hmac-key: ${WITHDRAWAL_HMAC_KEY:}
+    apple-token-enc-key: ${APPLE_TOKEN_ENC_KEY:}
+  app-link-host: ${APP_LINK_HOST:app.example.com}
+  dev-login:
+    enabled: false
+  rate-limit:
+    auth-per-minute: 30
+  kafka:
+    login-history-topic: auth.login-history
+    apple-revoke-topic: auth.apple-revoke
+  batch:
+    enabled: true
